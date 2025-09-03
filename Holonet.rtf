@@ -1,0 +1,62 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\froman\fcharset0 Times-Roman;\f2\froman\fcharset0 Times-Bold;
+}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 Installation de vm gui/cli\
+\
+Ajout d\'92un periferique r\'e9seaux via hyperviseur\
+\
+Configuration  LAN/WAN:\
+Dans ma config j\'92utilise une carte wan en \'ab\'a0bridge\'a0\'bb et la seconde en\'a0  \'ab\'a0Host-Only\'a0\'bb  
+\f1 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 C\'92est sur cette carte que le serveur distribuera le DHCP/DNS et fournira l\'92acc\'e8s Internet aux clients.\
+
+\f0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 \
+POUR PLUS DE COMMODITE IL EST CONSEILLER D\'92EFFECTUER TOUTES CES INSTALLATIONS EN ROOT. su \
+\
+Ajout des depots officiels et recuperation des derni\'e8res version: \
+\
+\pard\pardeftab720\partightenfactor0
+
+\f2\b \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2  apt install -y curl gnupg2 ca-certificates lsb-release debian-archive-keyring\
+GnuPG (GNU Privacy Guard)
+\f1\b0 , un outil de chiffrement/gestion de cl\'e9s.\
+Debian en a besoin pour 
+\f2\b importer et v\'e9rifier les signatures GPG
+\f1\b0  des d\'e9p\'f4ts
+\f0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 \
+-Nginx:\
+   Import cl\'e9 GPG  \
+ - curl -fsSL https://nginx.org/keys/nginx_signing.key | sudo gpg --dearmor -o /usr/share/keyrings/nginx-archive-keyring.gpg \
+ Ajout du depot \
+ - echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/debian $(lsb_release -cs) nginx" |  tee /etc/apt/sources.list.d/nginx.list\
+ \
+-MariaDb: \
+ -(recuperation du script officiel qui configure le depot)\
+ -  curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup | bash\
+ - apt install -y mariadb-server mariadb-client\
+\
+-PHP:\
+   Import cl\'e9 GPG\
+ - wget -qO - https://packages.sury.org/php/apt.gpg | sudo tee /etc/apt/trusted.gpg.d/sury.gpg\
+  Ajout du depot \
+ - echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/php.list\
+\
+Update des depots et installation \
+\
+ -On fait un petit apt update et puis un gros\
+ - apt install  nginx mariadb-server mariadb-client php8.3 php8.3-fpm php8.3-mysql\
+\
+\
+DHCP: apt install isc-dhcp-server -y\
+DNS: apt install bind9 bind9-utils -y\
+FTP: apt install proftpd -y\
+LDAP: apt install slapd ldap-utils -y\
+Ou apt install isc-dhcp-server bind9 bind9-utils proftpd slapd ldap-utils -y}
