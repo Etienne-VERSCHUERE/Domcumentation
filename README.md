@@ -78,7 +78,7 @@ auto ens37
 iface ens37 inet static
     address 128.16.10.9
     netmask 255.255.255.0
-2. Gestion des droits utilisateurs
+## 2. Gestion des droits utilisateurs
 bash
 Copier le code
 # Création de l'utilisateur
@@ -90,7 +90,7 @@ chown -R jean-luc-picard /etc/nginx /etc/php /etc/mysql /etc/ldap /etc/proftpd
 
 # Restreindre les droits en lecture/écriture
 chmod -R 750 /etc/nginx /etc/php /etc/mysql /etc/ldap /etc/proftpd
-3. Dépôts & installation des services
+## 3. Dépôts & installation des services
 bash
 Copier le code
 # Ajout des dépôts récents (exemple Nginx)
@@ -101,7 +101,7 @@ apt update && apt install -y \
     nginx mariadb-server php7.4-fpm php8.2-fpm \
     proftpd openssl slapd ldap-utils \
     cockpit cockpit-pcp phpldapadmin phpmyadmin
-4. Configuration réseau / DHCP / DNS
+## 4. Configuration réseau / DHCP / DNS
 Exemple de configuration DHCP pour dnsmasq :
 
 ini
@@ -163,14 +163,14 @@ Copier le code
   TLSOptions                 NoCertRequest
   TLSVerifyClient            off
 </IfModule>
-7. MariaDB / PHP / LDAP
+## 7. MariaDB / PHP / LDAP
 sql
 Copier le code
 CREATE DATABASE starfleet;
 CREATE USER 'picard'@'localhost' IDENTIFIED BY 'makeitso';
 GRANT ALL PRIVILEGES ON starfleet.* TO 'picard'@'localhost';
 FLUSH PRIVILEGES;
-8. Pare-feu & sécurité
+## 8. Pare-feu & sécurité
 bash
 Copier le code
 iptables -A INPUT -p tcp --dport 22 -j ACCEPT
@@ -181,13 +181,13 @@ iptables -A INPUT -p tcp --dport 53 -j ACCEPT
 iptables -A INPUT -p udp --dport 53 -j ACCEPT
 iptables -A INPUT -p tcp --dport 389 -j ACCEPT
 iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
-9. Export VM / Sauvegarde
+## 9. Export VM / Sauvegarde
 Export OVF (VirtualBox) :
 
 bash
 Copier le code
 VBoxManage export "ServeurDebian" -o ServeurDebian.ova
-10. Utilisation pour jean-luc-picard
+## 10. Utilisation pour jean-luc-picard
 Connexion SSH possible uniquement avec sa clé publique.
 
 Peut éditer les fichiers de config des services.
