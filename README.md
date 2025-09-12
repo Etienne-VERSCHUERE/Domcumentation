@@ -77,7 +77,8 @@ iface ens33 inet static
 auto ens37
 iface ens37 inet static
     address 128.16.10.9
-    netmask 255.255.255.0
+    netmask 255.255.255.0##
+
 ## 2. Gestion des droits utilisateurs
 bash
 Copier le code
